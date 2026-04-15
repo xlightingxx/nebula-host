@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Rank - Nebula</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/payment.css">
+    <link rel="stylesheet" href="css/ai-chatbot.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-cube"></i> NEBULA
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="ranks.html" class="nav-link">Ranks</a></li>
+                <li class="nav-item"><a href="#" class="nav-link" onclick="openDiscord()">Discord</a></li>
+                <li class="nav-item"><a href="login.html" class="nav-link">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Payment Page -->
+    <section class="payment-section">
+        <div class="stars"></div>
+        
+        <div class="payment-container">
+            <div class="payment-header">
+                <h1>Complete Your Purchase</h1>
+                <p>Secure checkout for Nebula Server</p>
+            </div>
+
+            <div class="payment-content">
+                <!-- Order Summary Left Side -->
+                <div class="order-summary-left">
+                    <h2>Order Summary</h2>
+                    
+                    <!-- Rank Selection Tabs -->
+                    <div class="rank-tabs">
+                        <button class="rank-tab active" onclick="switchRank('nebula', event)">
+                            <span class="tab-name">Nebula</span>
+                            <span class="tab-price">$4.99</span>
+                        </button>
+                        <button class="rank-tab" onclick="switchRank('eclipse', event)">
+                            <span class="tab-name">Eclipse</span>
+                            <span class="tab-price">$9.99</span>
+                        </button>
+                        <button class="rank-tab" onclick="switchRank('soul', event)">
+                            <span class="tab-name">Soul</span>
+                            <span class="tab-price">$19.99</span>
+                        </button>
+                    </div>
+
+                    <div class="rank-detail" id="rankDetail">
+                        <div class="rank-info">
+                            <h3 id="rankName">Nebula</h3>
+                            <p id="rankDescription">Custom Username Color, 2x Exp Boost, /home command, and more</p>
+                        </div>
+                    </div>
+
+                    <!-- Currency Selector -->
+                    <div class="currency-selector">
+                        <label for="currency">Currency:</label>
+                        <select id="currency" onchange="changeCurrency()">
+                            <option value="USD">USD ($)</option>
+                            <option value="EUR">EUR (€)</option>
+                            <option value="GBP">GBP (£)</option>
+                            <option value="JPY">JPY (¥)</option>
+                            <option value="AUD">AUD (A$)</option>
+                            <option value="CAD">CAD (C$)</option>
+                            <option value="INR">INR (₹)</option>
+                            <option value="MXN">MXN (Mex$)</option>
+                        </select>
+                    </div>
+
+                    <!-- 25% Off Badge -->
+                    <div class="discount-badge-25">
+                        <i class="fas fa-tag"></i> 25% Off Applied!
+                    </div>
+
+                    <!-- Discount Code Input -->
+                    <div class="discount-code-section">
+                        <label for="discountCode">Discount Code <span class="secret-badge">Secret</span></label>
+                        <div class="discount-input-group">
+                            <input type="text" id="discountCode" placeholder="Enter code for 50% off..." class="form-input">
+                            <button class="btn-apply-code" onclick="applyDiscountCode()">Apply</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary Right Side -->
+                <div class="order-summary-right">
+                    <!-- Pricing Breakdown -->
+                    <div class="pricing-breakdown">
+                        <h3>Pricing</h3>
+                        <div class="breakdown-item">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">$4.99</span>
+                        </div>
+                        <div class="breakdown-item discount-item" id="discountItem">
+                            <span>Discount:</span>
+                            <span id="discountAmount">-$1.25</span>
+                        </div>
+                        <div class="breakdown-item tax-item">
+                            <span>Tax (10%):</span>
+                            <span id="taxAmount">$0.34</span>
+                        </div>
+                        <div class="order-total">
+                            <span>Total:</span>
+                            <span class="total-price" id="total">$4.74</span>
+                        </div>
+                    </div>
+
+                    <!-- Promo Code Display -->
+                    <div class="promo-code-display">
+                        <h4>Applied Promo Code</h4>
+                        <div class="promo-code-box" id="promoCodeBox">
+                            <span id="displayedPromoCode">None</span>
+                        </div>
+                    </div>
+
+                    <!-- Username Display -->
+                    <div class="username-display">
+                        <h4>Minecraft Username</h4>
+                        <div class="username-box" id="usernameBox">
+                            <span id="displayedUsername">Not set</span>
+                        </div>
+                    </div>
+
+                    <!-- Order Now Button -->
+                    <button class="btn btn-order-large" onclick="document.querySelector('.payment-methods').scrollIntoView({behavior: 'smooth'})">
+                        <i class="fas fa-check-circle"></i> Proceed to Payment
+                    </button>
+
+                    <button class="btn btn-back" onclick="goBack()">
+                        <i class="fas fa-arrow-left"></i> Back to Ranks
+                    </button>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="payment-methods">
+                    <h2>Select Payment Method</h2>
+                    
+                    <!-- Credit Card -->
+                    <div class="payment-method-card" id="creditCardMethod" onclick="selectPaymentMethod('creditCard')">
+                        <div class="method-header">
+                            <i class="fas fa-credit-card"></i>
+                            <h3>Credit Card</h3>
+                            <div class="selection-circle">
+                                <i class="fas fa-check"></i>
+                            </div>
+                        </div>
+                        <p>Visa, Mastercard, American Express</p>
+                    </div>
+
+                    <!-- PayPal -->
+                    <div class="payment-method-card" onclick="selectPaymentMethod('paypal')">
+                        <div class="method-header">
+                            <i class="fab fa-paypal"></i>
+                            <h3>PayPal</h3>
+                            <div class="selection-circle">
+                                <i class="fas fa-check"></i>
+                            </div>
+                        </div>
+                        <p>Fast and secure payment</p>
+                    </div>
+
+                    <!-- Google Pay -->
+                    <div class="payment-method-card" onclick="selectPaymentMethod('googlePay')">
+                        <div class="method-header">
+                            <i class="fab fa-google"></i>
+                            <h3>Google Pay</h3>
+                            <div class="selection-circle">
+                                <i class="fas fa-check"></i>
+                            </div>
+                        </div>
+                        <p>Quick and easy payment</p>
+                    </div>
+
+                    <!-- Apple Pay -->
+                    <div class="payment-method-card" onclick="selectPaymentMethod('applePay')">
+                        <div class="method-header">
+                            <i class="fab fa-apple"></i>
+                            <h3>Apple Pay</h3>
+                            <div class="selection-circle">
+                                <i class="fas fa-check"></i>
+                            </div>
+                        </div>
+                        <p>Secure payment with Face/Touch ID</p>
+                    </div>
+
+                    <!-- Cryptocurrencies -->
+                    <div class="payment-method-card" onclick="selectPaymentMethod('crypto')">
+                        <div class="method-header">
+                            <i class="fab fa-bitcoin"></i>
+                            <h3>Cryptocurrency</h3>
+                            <div class="selection-circle">
+                                <i class="fas fa-check"></i>
+                            </div>
+                        </div>
+                        <p>Bitcoin, Ethereum, and more</p>
+                    </div>
+                </div>
+
+                <!-- Credit Card Form -->
+                <div id="creditCardForm" class="payment-form payment-form-hidden">
+                    <h3>Credit Card Details</h3>
+                    
+                    <div class="form-group">
+                        <label>Minecraft Username</label>
+                        <input type="text" placeholder="Your Minecraft Username" class="form-input minecraft-username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Cardholder Name</label>
+                        <input type="text" placeholder="John Doe" class="form-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <input type="text" placeholder="1234 5678 9012 3456" class="form-input" maxlength="19">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Expiry Date</label>
+                            <input type="text" placeholder="MM/YY" class="form-input" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label>CVV</label>
+                            <input type="text" placeholder="123" class="form-input" maxlength="3">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Country</label>
+                        <input type="text" placeholder="United States" class="form-input">
+                    </div>
+
+                    <button type="button" class="btn btn-primary btn-block" onclick="processPayment('creditCard')">
+                        <i class="fas fa-lock"></i> Process Payment
+                    </button>
+                </div>
+
+                <!-- PayPal Form -->
+                <div id="paypalForm" class="payment-form payment-form-hidden">
+                    <h3>PayPal Payment</h3>
+                    
+                    <div class="form-group">
+                        <label>Minecraft Username</label>
+                        <input type="text" placeholder="Your Minecraft Username" class="form-input minecraft-username" required>
+                    </div>
+
+                    <p>You will be redirected to PayPal to complete your payment securely.</p>
+                    <button type="button" class="btn btn-paypal btn-block" onclick="processPayment('paypal')">
+                        <i class="fab fa-paypal"></i> Continue to PayPal
+                    </button>
+                </div>
+
+                <!-- Google Pay Form -->
+                <div id="googlePayForm" class="payment-form payment-form-hidden">
+                    <h3>Google Pay</h3>
+                    
+                    <div class="form-group">
+                        <label>Minecraft Username</label>
+                        <input type="text" placeholder="Your Minecraft Username" class="form-input minecraft-username" required>
+                    </div>
+
+                    <p>Complete your purchase using Google Pay</p>
+                    <button type="button" class="btn btn-google btn-block" onclick="processPayment('googlePay')">
+                        <i class="fab fa-google"></i> Pay with Google
+                    </button>
+                </div>
+
+                <!-- Apple Pay Form -->
+                <div id="applePayForm" class="payment-form payment-form-hidden">
+                    <h3>Apple Pay</h3>
+                    
+                    <div class="form-group">
+                        <label>Minecraft Username</label>
+                        <input type="text" placeholder="Your Minecraft Username" class="form-input minecraft-username" required>
+                    </div>
+
+                    <p>Complete your purchase using Apple Pay</p>
+                    <button type="button" class="btn btn-apple btn-block" onclick="processPayment('applePay')">
+                        <i class="fab fa-apple"></i> Pay with Apple
+                    </button>
+                </div>
+
+                <!-- Crypto Form -->
+                <div id="cryptoForm" class="payment-form payment-form-hidden">
+                    <h3>Cryptocurrency Payment</h3>
+                    
+                    <div class="form-group">
+                        <label>Minecraft Username</label>
+                        <input type="text" placeholder="Your Minecraft Username" class="form-input minecraft-username" required>
+                    </div>
+
+                    <p>Select your preferred cryptocurrency:</p>
+                    
+                    <div class="crypto-options">
+                        <button class="crypto-btn" onclick="selectCrypto('bitcoin')">
+                            <i class="fab fa-bitcoin"></i>
+                            <span>Bitcoin</span>
+                        </button>
+                        <button class="crypto-btn" onclick="selectCrypto('ethereum')">
+                            <i class="fab fa-ethereum"></i>
+                            <span>Ethereum</span>
+                        </button>
+                        <button class="crypto-btn" onclick="selectCrypto('litecoin')">
+                            <i class="fab fa-litecoin"></i>
+                            <span>Litecoin</span>
+                        </button>
+                    </div>
+
+                    <button type="button" class="btn btn-primary btn-block" onclick="processPayment('crypto')">
+                        <i class="fas fa-lock"></i> Generate Wallet Address
+                    </button>
+                </div>
+
+                <!-- Security Info -->
+                <div class="security-info">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Your payment is secure and encrypted with SSL protection</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Chatbot Button -->
+    <button class="ai-chatbot-btn" id="aiChatbotBtn" onclick="toggleChatbot()">
+        <i class="fas fa-robot"></i>
+    </button>
+
+    <!-- AI Chatbot Modal -->
+    <div class="ai-chatbot-modal" id="aiChatbotModal">
+        <div class="chatbot-header">
+            <h3><i class="fas fa-robot"></i> Nebula AI</h3>
+            <button class="close-btn" onclick="toggleChatbot()">&times;</button>
+        </div>
+        <div class="chatbot-body">
+            <p class="ai-greeting">Hey! I am Nebula AI. Ask me anything about our server!</p>
+            <div class="chatbot-messages" id="chatbotMessages"></div>
+        </div>
+        <div class="chatbot-footer">
+            <input type="text" id="chatInput" placeholder="Ask me something..." onkeypress="handleChatInput(event)">
+            <button onclick="sendMessage()" class="send-btn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/ai-chatbot.js"></script>
+    <script src="js/payment.js"></script>
+</body>
+</html>

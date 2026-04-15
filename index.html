@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nebula - Minecraft Server</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ai-chatbot.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-cube"></i> NEBULA
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link active">Home</a></li>
+                <li class="nav-item"><a href="ranks.html" class="nav-link">Ranks</a></li>
+                <li class="nav-item"><a href="#" class="nav-link" onclick="openDiscord()">Discord</a></li>
+                <li class="nav-item"><a href="login.html" class="nav-link">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Minecraft Space Background -->
+    <section class="hero">
+        <div class="stars"></div>
+        <canvas id="rocketCanvas" style="position: absolute; top: 0; left: 0; z-index: 1;"></canvas>
+        
+        <div class="hero-content">
+            <h1>Welcome to NEBULA</h1>
+            <p>The Ultimate Minecraft Server Experience</p>
+            <p class="server-ip">Server IP: <span>nebula.play</span></p>
+            <button class="btn btn-primary" onclick="copyIP()">Copy IP</button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="container">
+            <h2>About Nebula</h2>
+            <p>Welcome to Nebula, your premier Minecraft server where adventure meets innovation. Our server offers an immersive experience with custom gameplay, active community support, and dedicated staff. Join thousands of players in a world where your creativity knows no bounds.</p>
+            
+            <div class="about-features">
+                <div class="feature-box">
+                    <i class="fas fa-rocket"></i>
+                    <h3>Fast & Reliable</h3>
+                    <p>High-performance servers with minimal lag</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-users"></i>
+                    <h3>Active Community</h3>
+                    <p>Join thousands of players worldwide</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-star"></i>
+                    <h3>Custom Content</h3>
+                    <p>Unique gameplay and exclusive features</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Staff Team Section -->
+    <section class="staff">
+        <div class="container">
+            <h2>Meet Our Staff Team</h2>
+            <div class="staff-grid">
+                <div class="staff-card">
+                    <div class="staff-avatar">C</div>
+                    <h3>Carly</h3>
+                    <p class="staff-role">The Goat</p>
+                </div>
+                <div class="staff-card">
+                    <div class="staff-avatar">V</div>
+                    <h3>Voxity</h3>
+                    <p class="staff-role">The OG</p>
+                </div>
+                <div class="staff-card">
+                    <div class="staff-avatar">X</div>
+                    <h3>Xblake_2012x</h3>
+                    <p class="staff-role">Dev</p>
+                </div>
+                <div class="staff-card">
+                    <div class="staff-avatar">R</div>
+                    <h3>Ramennoodles2025</h3>
+                    <p class="staff-role">Mod</p>
+                </div>
+                <div class="staff-card">
+                    <div class="staff-avatar">G</div>
+                    <h3>gamenuker</h3>
+                    <p class="staff-role">The OG & Goated Builder</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Section -->
+    <section class="support">
+        <div class="container">
+            <h2>Need Help?</h2>
+            <p>Join our Discord server for support and community interaction!</p>
+            <button class="btn btn-primary" onclick="openDiscord()">
+                <i class="fab fa-discord"></i> Join Discord Server
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Nebula Minecraft Server. All rights reserved.</p>
+            <p>Support us by joining our community!</p>
+        </div>
+    </footer>
+
+    <!-- AI Chatbot Button -->
+    <button class="ai-chatbot-btn" id="aiChatbotBtn" onclick="toggleChatbot()">
+        <i class="fas fa-robot"></i>
+    </button>
+
+    <!-- AI Chatbot Modal -->
+    <div class="ai-chatbot-modal" id="aiChatbotModal">
+        <div class="chatbot-header">
+            <h3><i class="fas fa-robot"></i> Nebula AI</h3>
+            <button class="close-btn" onclick="toggleChatbot()">&times;</button>
+        </div>
+        <div class="chatbot-body">
+            <p class="ai-greeting">Hey! I am Nebula AI. Ask me anything about our server!</p>
+            <div class="chatbot-messages" id="chatbotMessages"></div>
+        </div>
+        <div class="chatbot-footer">
+            <input type="text" id="chatInput" placeholder="Ask me something..." onkeypress="handleChatInput(event)">
+            <button onclick="sendMessage()" class="send-btn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/ai-chatbot.js"></script>
+</body>
+</html>

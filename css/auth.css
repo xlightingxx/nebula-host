@@ -1,0 +1,272 @@
+/* ==================== Auth Pages ==================== */
+.auth-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, #050819 0%, #1a1f3a 50%, #050819 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-section::before {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(0, 180, 255, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    top: -100px;
+    left: -100px;
+    animation: float 6s ease-in-out infinite;
+}
+
+.auth-section::after {
+    content: '';
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(0, 255, 136, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    bottom: -75px;
+    right: -75px;
+    animation: float 8s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(30px);
+    }
+}
+
+.auth-container {
+    position: relative;
+    z-index: 10;
+    max-width: 500px;
+    width: 100%;
+}
+
+.auth-box {
+    background: rgba(26, 31, 58, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 3rem;
+    border-radius: 15px;
+    border: 1px solid rgba(0, 180, 255, 0.2);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    animation: slideUp 0.5s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.auth-box h1 {
+    font-size: 2rem;
+    color: #00b4ff;
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+.auth-box p {
+    text-align: center;
+    color: #b0b0b0;
+    margin-bottom: 2rem;
+}
+
+/* ==================== Form Styling ==================== */
+.auth-form {
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+    animation: slideUp 0.5s ease 0.1s both;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #e0e0e0;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #2a2f4a;
+    background: rgba(10, 14, 39, 0.5);
+    color: #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #00b4ff;
+    background: rgba(10, 14, 39, 0.8);
+    box-shadow: 0 0 15px rgba(0, 180, 255, 0.3);
+}
+
+.form-group input::placeholder {
+    color: #666;
+}
+
+/* ==================== Form Options ==================== */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+}
+
+.remember-me,
+.agree-terms {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: #b0b0b0;
+    transition: color 0.3s ease;
+}
+
+.remember-me:hover,
+.agree-terms:hover {
+    color: #00b4ff;
+}
+
+.remember-me input[type="checkbox"],
+.agree-terms input[type="checkbox"] {
+    cursor: pointer;
+}
+
+.forgot-link {
+    color: #00b4ff;
+    transition: color 0.3s ease;
+}
+
+.forgot-link:hover {
+    color: #00ff88;
+}
+
+/* ==================== Divider ==================== */
+.auth-divider {
+    text-align: center;
+    margin: 2rem 0;
+    color: #666;
+    position: relative;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: calc(50% - 20px);
+    height: 1px;
+    background: linear-gradient(to right, transparent, #2a2f4a, transparent);
+}
+
+.auth-divider::before {
+    left: 0;
+}
+
+.auth-divider::after {
+    right: 0;
+}
+
+/* ==================== Social Login ==================== */
+.social-login {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.social-btn {
+    flex: 1;
+    padding: 12px 15px;
+    border: 2px solid #2a2f4a;
+    background: rgba(10, 14, 39, 0.5);
+    color: #e0e0e0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.social-btn:hover {
+    background: rgba(0, 180, 255, 0.1);
+    border-color: #00b4ff;
+    color: #00b4ff;
+}
+
+.social-btn.discord:hover {
+    border-color: #5865f2;
+    color: #5865f2;
+    background: rgba(88, 101, 242, 0.1);
+}
+
+/* ==================== Auth Footer ==================== */
+.auth-footer {
+    text-align: center;
+    color: #b0b0b0;
+    margin-top: 1.5rem;
+}
+
+.auth-footer a {
+    color: #00b4ff;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.auth-footer a:hover {
+    color: #00ff88;
+}
+
+/* ==================== Auth Info ==================== */
+.auth-info {
+    text-align: center;
+    color: #b0b0b0;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* ==================== Responsive ==================== */
+@media (max-width: 768px) {
+    .auth-box {
+        padding: 2rem;
+    }
+
+    .auth-box h1 {
+        font-size: 1.5rem;
+    }
+
+    .form-options {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .forgot-link {
+        align-self: flex-end;
+    }
+}

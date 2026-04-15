@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranks - Nebula Minecraft Server</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ai-chatbot.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-cube"></i> NEBULA
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="ranks.html" class="nav-link active">Ranks</a></li>
+                <li class="nav-item"><a href="#" class="nav-link" onclick="openDiscord()">Discord</a></li>
+                <li class="nav-item"><a href="login.html" class="nav-link">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Ranks Hero Section -->
+    <section class="ranks-hero">
+        <div class="stars"></div>
+        <canvas id="rocketCanvas" style="position: absolute; top: 0; left: 0; z-index: 1;"></canvas>
+        
+        <div class="hero-content">
+            <h1>Choose Your Rank</h1>
+            <p>Unlock exclusive features and benefits</p>
+        </div>
+    </section>
+
+    <!-- Ranks Section -->
+    <section class="ranks">
+        <div class="container">
+            <div class="ranks-grid">
+                <!-- Nebula Rank -->
+                <div class="rank-card">
+                    <div class="rank-header">
+                        <h2>Nebula</h2>
+                        <p class="rank-price">$4.99<span>/month</span></p>
+                    </div>
+                    <div class="rank-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Custom Username Color</li>
+                            <li><i class="fas fa-check"></i> 2x Exp Boost</li>
+                            <li><i class="fas fa-check"></i> /home command</li>
+                            <li><i class="fas fa-check"></i> Priority Support</li>
+                            <li><i class="fas fa-check"></i> Special Chat Tag</li>
+                        </ul>
+                    </div>
+                    <a href="order.html?rank=nebula" class="btn btn-order">Order Now</a>
+                </div>
+
+                <!-- Eclipse Rank (Most Popular) -->
+                <div class="rank-card rank-popular">
+                    <div class="popular-badge">Most Popular</div>
+                    <div class="rank-header">
+                        <h2>Eclipse</h2>
+                        <p class="rank-price">$9.99<span>/month</span></p>
+                    </div>
+                    <div class="rank-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Custom Username Color</li>
+                            <li><i class="fas fa-check"></i> 3x Exp Boost</li>
+                            <li><i class="fas fa-check"></i> Unlimited /home</li>
+                            <li><i class="fas fa-check"></i> VIP Chat Access</li>
+                            <li><i class="fas fa-check"></i> Exclusive Cosmetics</li>
+                            <li><i class="fas fa-check"></i> Priority Queue</li>
+                            <li><i class="fas fa-check"></i> Custom Particle Effects</li>
+                        </ul>
+                    </div>
+                    <a href="order.html?rank=eclipse" class="btn btn-order btn-primary">Order Now</a>
+                </div>
+
+                <!-- Soul Rank -->
+                <div class="rank-card">
+                    <div class="rank-header">
+                        <h2>Soul</h2>
+                        <p class="rank-price">$19.99<span>/month</span></p>
+                    </div>
+                    <div class="rank-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Everything in Eclipse</li>
+                            <li><i class="fas fa-check"></i> 5x Exp Boost</li>
+                            <li><i class="fas fa-check"></i> Custom Pet</li>
+                            <li><i class="fas fa-check"></i> Admin Commands Access</li>
+                            <li><i class="fas fa-check"></i> Exclusive Events</li>
+                            <li><i class="fas fa-check"></i> Custom Mount</li>
+                            <li><i class="fas fa-check"></i> 24/7 Premium Support</li>
+                            <li><i class="fas fa-check"></i> Lifetime Cosmetics</li>
+                        </ul>
+                    </div>
+                    <a href="order.html?rank=soul" class="btn btn-order">Order Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Discord Support Section -->
+    <section class="support">
+        <div class="container">
+            <h2>Need Help Choosing?</h2>
+            <p>Join our Discord community to discuss which rank is best for you!</p>
+            <button class="btn btn-primary" onclick="openDiscord()">
+                <i class="fab fa-discord"></i> Join Discord Server
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Nebula Minecraft Server. All rights reserved.</p>
+            <p>Support us by purchasing a rank!</p>
+        </div>
+    </footer>
+
+    <!-- AI Chatbot Button -->
+    <button class="ai-chatbot-btn" id="aiChatbotBtn" onclick="toggleChatbot()">
+        <i class="fas fa-robot"></i>
+    </button>
+
+    <!-- AI Chatbot Modal -->
+    <div class="ai-chatbot-modal" id="aiChatbotModal">
+        <div class="chatbot-header">
+            <h3><i class="fas fa-robot"></i> Nebula AI</h3>
+            <button class="close-btn" onclick="toggleChatbot()">&times;</button>
+        </div>
+        <div class="chatbot-body">
+            <p class="ai-greeting">Hey! I am Nebula AI. Ask me anything about our server!</p>
+            <div class="chatbot-messages" id="chatbotMessages"></div>
+        </div>
+        <div class="chatbot-footer">
+            <input type="text" id="chatInput" placeholder="Ask me something..." onkeypress="handleChatInput(event)">
+            <button onclick="sendMessage()" class="send-btn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/ai-chatbot.js"></script>
+</body>
+</html>
